@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home - Personal Health Record System</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #e0ecff, #f9fcff);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: #3f8efc;
+            color: #fff;
+            padding: 20px 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .home-content {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .home-content h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .home-content p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .button-group a {
+            text-decoration: none;
+            background-color: #3f8efc;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: background 0.3s ease;
+        }
+
+        .button-group a:hover {
+            background-color: #336fcc;
+        }
+
+        footer {
+            background-color: #f0f4f8;
+            text-align: center;
+            padding: 10px 0;
+            font-size: 14px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Personal Health Record System</h1>
+</header>
+
+<main>
+    <div class="home-content">
+        <h2>Welcome to Your Health Companion</h2>
+        <p>Manage your health records securely and efficiently. Whether you're a doctor or a patient, access your information from anywhere at any time.</p>
+        <div class="button-group">
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </div>
+    </div>
+</main>
+
+<footer>
+    &copy; 2025 Personal Health Record System. All rights reserved.
+</footer>
+
+</body>
+</html>

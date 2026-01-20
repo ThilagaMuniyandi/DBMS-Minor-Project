@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Login - Personal Health Record</title>
+<style>
+  /* Reset & base */
+  * {
+    box-sizing: border-box;
+  }
+  body, html {
+    height: 100%;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+    background: url('https://media.istockphoto.com/id/904431024/photo/electronic-medical-record-concept.jpg?s=612x612&w=0&k=20&c=1wU15ZICVZUXh7PkCqdQKrWCp1Wc3RIUDfYIcEpyK1s=') no-repeat center center fixed;
+    background-size: cover;
+  }
+
+  /* Overlay for dark tint */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 400px;
+    margin: 80px auto;
+    background: rgba(0,0,0,0.75);
+    padding: 40px 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px #000;
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+    letter-spacing: 1px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  input[type="email"],
+  input[type="password"],
+  select {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+  }
+
+  input[type="submit"] {
+    width: 100%;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    padding: 14px 0;
+    font-size: 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease;
+  }
+
+  input[type="submit"]:hover {
+    background: #0056b3;
+  }
+
+  .register-link {
+    margin-top: 15px;
+    text-align: center;
+  }
+  .register-link a {
+    color: #00ffff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .register-link a:hover {
+    text-decoration: underline;
+  }
+
+  /* Responsive */
+  @media(max-width: 480px){
+    .container {
+      margin: 40px 20px;
+      padding: 30px 20px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h2>Login to Your Account</h2>
+    <form action="login.php" method="POST" autocomplete="off">
+      <label for="email">Email</label>
+      <input type="email" name="email" id="email" required placeholder="Enter your email" />
+
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password" required placeholder="Enter your password" />
+
+      <label for="role">Role</label>
+      <select name="role" id="role" required>
+        <option value="" disabled selected>Select your role</option>
+        <option value="doctor">Doctor</option>
+        <option value="patient">Patient</option>
+      </select>
+
+      <input type="submit" value="Login" />
+    </form>
+    <div class="register-link">
+      Don't have an account? <a href="register.html">Register here</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doctor Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url('https://images.unsplash.com/photo-1588776814546-3f4d80a3b157?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #f0f0f0;
+      min-height: 100vh;
+    }
+
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.75);
+      min-height: 100vh;
+      padding: 30px 40px;
+    }
+
+    h1, h2 {
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .profile-photo {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 2px solid #4CAF50;
+      object-fit: cover;
+    }
+
+    .doctor-info, .patients-list, .add-patient-form {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 20px 30px;
+      margin-bottom: 40px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .doctor-info p {
+      font-size: 1.1rem;
+      margin: 8px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #f0f0f0;
+    }
+
+    th, td {
+      padding: 14px 12px;
+      border-bottom: 1px solid #444;
+      text-align: left;
+    }
+
+    th {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    tr:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    button {
+      background-color: #4CAF50;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    form label {
+      display: block;
+      margin: 15px 0 5px 0;
+      font-weight: 600;
+    }
+
+    form input[type="text"],
+    form input[type="number"],
+    form select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    form button {
+      margin-top: 20px;
+      width: 100%;
+    }
+
+    @media (max-width: 768px) {
+      .overlay {
+        padding: 15px 20px;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .doctor-info, .patients-list, .add-patient-form {
+        padding: 15px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <h1>
+      <img src="doctor_profile.jpg" alt="Doctor Profile Photo" class="profile-photo" />
+      Welcome Dr. <span id="doctorName">Loading...</span>
+    </h1>
+
+    <section class="doctor-info" id="doctorInfo"></section>
+
+    <section class="patients-list">
+      <h2>Your Patients</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Contact</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="patientsTable">
+          <!-- Sample Data -->
+          <tr>
+            <td>Mary Smith</td>
+            <td>32</td>
+            <td>Female</td>
+            <td>+1 234 567 8901</td>
+            <td><button>Update</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="add-patient-form">
+      <h2>Add New Patient</h2>
+      <form id="addPatientForm">
+        <label for="patientName">Name</label>
+        <input type="text" id="patientName" name="patientName" required />
+
+        <label for="patientAge">Age</label>
+        <input type="number" id="patientAge" name="patientAge" required min="0" />
+
+        <label for="patientGender">Gender</label>
+        <select id="patientGender" name="patientGender" required>
+          <option value="" disabled selected>Select gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="patientContact">Contact</label>
+        <input type="text" id="patientContact" name="patientContact" required />
+
+        <button type="submit">Add Patient</button>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const doctors = [
+      { name: "John Smith", age: 45, dob: "1978-12-05", qualification: "MD, Cardiology", specialization: "Cardiology" },
+      { name: "Priya Sharma", age: 38, dob: "1987-04-20", qualification: "MBBS, MD", specialization: "Gynecology" },
+      { name: "Rakesh Patel", age: 50, dob: "1975-08-12", qualification: "MS, Orthopedics", specialization: "Orthopedics" },
+      { name: "Sneha Iyer", age: 42, dob: "1983-10-11", qualification: "MD, Dermatology", specialization: "Dermatology" },
+      { name: "Ajay Verma", age: 48, dob: "1977-05-09", qualification: "MD, Neurology", specialization: "Neurology" },
+      { name: "Lakshmi Nair", age: 35, dob: "1990-06-18", qualification: "MBBS, Pediatrics", specialization: "Pediatrics" },
+      { name: "Karan Mehta", age: 40, dob: "1985-03-25", qualification: "MS, ENT", specialization: "ENT" },
+      { name: "Rekha Sen", age: 39, dob: "1986-07-30", qualification: "MS, Ophthalmology", specialization: "Ophthalmology" },
+      { name: "Vijay Kumar", age: 46, dob: "1979-02-02", qualification: "MD, General Medicine", specialization: "General Medicine" },
+      { name: "Anil Joshi", age: 52, dob: "1973-09-17", qualification: "MD, Endocrinology", specialization: "Diabetology" }
+    ];
+
+    const nameFromSession = sessionStorage.getItem('doctorName') || "John Smith";
+    const doctor = doctors.find(d => d.name === nameFromSession);
+
+    document.getElementById("doctorName").textContent = doctor?.name || "Not Found";
+
+    document.getElementById("doctorInfo").innerHTML = doctor ? `
+      <h2>Your Details</h2>
+      <p><strong>Age:</strong> ${doctor.age}</p>
+      <p><strong>DOB:</strong> ${doctor.dob}</p>
+      <p><strong>Qualification:</strong> ${doctor.qualification}</p>
+      <p><strong>Specialization:</strong> ${doctor.specialization}</p>
+    ` : `<p>Doctor details not found.</p>`;
+
+    const tableBody = document.getElementById("patientsTable");
+    const form = document.getElementById("addPatientForm");
+
+    // Handle add patient
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = form.patientName.value.trim();
+      const age = form.patientAge.value.trim();
+      const gender = form.patientGender.value;
+      const contact = form.patientContact.value.trim();
+
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${name}</td>
+        <td>${age}</td>
+        <td>${gender}</td>
+        <td>${contact}</td>
+        <td><button>Update</button></td>
+      `;
+      tableBody.appendChild(row);
+
+      form.reset();
+    });
+
+    // Handle update/save
+    tableBody.addEventListener("click", (e) => {
+      if (e.target.tagName === "BUTTON") {
+        const btn = e.target;
+        const row = btn.closest("tr");
+
+        if (btn.textContent === "Update") {
+          btn.textContent = "Save";
+          const cells = row.querySelectorAll("td");
+
+          const [name, age, gender, contact] = Array.from(cells).slice(0, 4).map(cell => cell.textContent);
+
+          cells[0].innerHTML = `<input type="text" value="${name}" />`;
+          cells[1].innerHTML = `<input type="number" value="${age}" min="0" />`;
+          cells[2].innerHTML = `
+            <select>
+              <option value="Male" ${gender === "Male" ? "selected" : ""}>Male</option>
+              <option value="Female" ${gender === "Female" ? "selected" : ""}>Female</option>
+              <option value="Other" ${gender === "Other" ? "selected" : ""}>Other</option>
+            </select>`;
+          cells[3].innerHTML = `<input type="text" value="${contact}" />`;
+        } else {
+          const inputs = row.querySelectorAll("input, select");
+          const values = Array.from(inputs).map(i => i.value.trim());
+
+          if (values.some(v => !v)) return alert("All fields are required!");
+
+          const [name, age, gender, contact] = values;
+
+          row.innerHTML = `
+            <td>${name}</td>
+            <td>${age}</td>
+            <td>${gender}</td>
+            <td>${contact}</td>
+            <td><button>Update</button></td>
+          `;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

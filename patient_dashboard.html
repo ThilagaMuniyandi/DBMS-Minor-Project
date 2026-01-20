@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Patient Dashboard</title>
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    /* Body & html full height */
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #1a1a2e;
+      color: #fff;
+    }
+
+    /* Full height container */
+    .container-fluid, .row {
+      height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+      height: 100vh;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 4px 0 15px rgba(0,0,0,0.5);
+      position: fixed;
+      width: 220px;
+      top: 0; left: 0; bottom: 0;
+      overflow-y: auto;
+    }
+    .sidebar .profile-pic {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #00aaff;
+      margin-bottom: 20px;
+      box-shadow: 0 0 8px #00aaff;
+    }
+    .sidebar h5 {
+      color: #00aaff;
+      margin-bottom: 30px;
+      font-weight: 700;
+    }
+    .sidebar a {
+      color: #ccc;
+      text-decoration: none;
+      width: 100%;
+      padding: 12px 18px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      text-align: center;
+    }
+    .sidebar a:hover, .sidebar a.active {
+      background-color: #00aaff;
+      color: #0f3460;
+      font-weight: 700;
+    }
+
+    /* Main content area */
+    .main-content {
+      margin-left: 220px; /* same as sidebar width */
+      height: 100vh;
+      overflow-y: auto;
+      background: linear-gradient(120deg, #0f3460, #53354a);
+      padding: 40px 50px;
+      color: #f0f0f0;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: rgba(0, 170, 255, 0.15);
+      padding: 15px 30px;
+      border-radius: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 20px rgba(0,170,255,0.2);
+    }
+    .topbar h4 {
+      margin: 0;
+      font-weight: 700;
+      color: #00aaff;
+      font-size: 1.8rem;
+    }
+    .notifications {
+      background: #00aaff;
+      padding: 8px 14px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0 12px #00aaffaa;
+      user-select: none;
+    }
+    .notifications:hover {
+      background: #0077cc;
+      box-shadow: 0 0 18px #0077cccc;
+    }
+
+    /* Cards */
+    .card {
+      border: none;
+      border-radius: 20px;
+      background: rgba(255 255 255 / 0.1);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      color: #e0e0e0;
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0,170,255,0.5);
+      color: #00aaff;
+    }
+    .card h5 {
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #00aaff;
+    }
+    .btn-outline-primary {
+      color: #00aaff;
+      border-color: #00aaff;
+    }
+    .btn-outline-primary:hover {
+      background-color: #00aaff;
+      color: #0f3460;
+      border-color: #00aaff;
+      box-shadow: 0 0 15px #00aaffaa;
+    }
+
+    /* Lists */
+    ul.list-unstyled li {
+      padding: 6px 0;
+      font-weight: 600;
+      border-bottom: 1px solid #00aaff33;
+      color: #c0d8f7;
+    }
+    ul.list-unstyled li:last-child {
+      border-bottom: none;
+    }
+
+    /* Scrollbar for main-content */
+    .main-content::-webkit-scrollbar {
+      width: 10px;
+    }
+    .main-content::-webkit-scrollbar-track {
+      background: #1a1a2e;
+    }
+    .main-content::-webkit-scrollbar-thumb {
+      background: #00aaffcc;
+      border-radius: 10px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 15px;
+        box-shadow: none;
+      }
+      .sidebar .profile-pic {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 0;
+      }
+      .sidebar h5 {
+        display: none;
+      }
+      .sidebar a {
+        margin: 0 5px;
+        padding: 8px 10px;
+        font-size: 0.9rem;
+      }
+      .main-content {
+        margin-left: 0;
+        padding: 20px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <nav class="col-md-2 sidebar d-flex flex-column align-items-center">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Patient Photo" class="profile-pic mb-3" />
+        <h5>Alice Johnson</h5>
+        <a href="#" class="active">Dashboard</a>
+        <a href="#">Appointments</a>
+        <a href="#">Prescriptions</a>
+        <a href="#">Doctors</a>
+        <a href="#">Settings</a>
+        <a href="#">Logout</a>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="col-md-10 main-content">
+        <div class="topbar">
+          <h4>Welcome, Alice Johnson</h4>
+          <div class="notifications" title="Notifications">🔔 Notifications</div>
+        </div>
+
+        <div class="container-fluid">
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="card p-4">
+                <h5>Next Appointment</h5>
+                <p class="mb-1">🗓 Date: 2025-06-10</p>
+                <p>🕐 Time: 11:30 AM</p>
+                <p>👨‍⚕️ Doctor: Dr. Anil Sharma</p>
+                <p>🩺 Specialization: Cardiologist</p>
+                <p>🎟 Token Number: 12</p>
+                <button class="btn btn-outline-primary mt-3" onclick="alert('Reschedule Appointment - Feature coming soon!')">Reschedule</button>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card p-4 bg-dark">
+                <h5>Medications</h5>
+                <p>3 active prescriptions</p>
+                <button class="btn btn-outline-primary mt-2" onclick="alert('View Prescriptions - Feature coming soon!')">View</button>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card p-4">
+                <h5>Health Summary</h5>
+                <p>Blood Pressure: 120/80</p>
+                <p>Heart Rate: 72 bpm</p>
+                <p>Weight: 68 kg</p>
+                <button class="btn btn-outline-primary mt-2" onclick="alert('View Details - Feature coming soon!')">Details</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4 mt-3">
+            <div class="col-md-6">
+              <div class="card p-4">
+                <h5>Recent Visits</h5>
+                <ul class="list-unstyled">
+                  <li>✅ 2025-05-20 – Dr. A. Sharma</li>
+                  <li>✅ 2025-04-18 – Dr. R. Mehta</li>
+                  <li>✅ 2025-03-15 – Dr. K. Patel</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="card p-4">
+                <h5>Treatment History</h5>
+                <table class="table table-dark table-striped table-hover">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Diagnosis</th>
+                      <th>Treatment</th>
+                      <th>Prescription</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>2025-04-10</td>
+                      <td>Hypertension</td>
+                      <td>Medication, Lifestyle changes</td>
+                      <td>Amlodipine 5mg daily</td>
+                    </tr>
+                    <tr>
+                      <td>2025-05-15</td>
+                      <td>Follow-up</td>
+                      <td>Continue medication</td>
+                      <td>Same prescription</td>
+                    </tr>
+                    <!-- Add more rows dynamically here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
